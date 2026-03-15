@@ -1,4 +1,4 @@
-﻿// Prisma schema for Event Booking System
+// Prisma schema for Event Booking System
 
 generator client {
   provider = "prisma-client"
