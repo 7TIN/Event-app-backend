@@ -1,0 +1,15 @@
+﻿{
+  "name": "EventBooking",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "worker:booking": "bun run src/workers/bookingWorker.ts",
+    "worker:notification": "bun run src/workers/notificationWorker.ts"
+  },
+  "dependencies": {
+    "bullmq": "^5.71.0",
+    "hono": "^4.12.8"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
