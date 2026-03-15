@@ -1,6 +1,6 @@
 ﻿import { Worker } from 'bullmq'
-import { redisConnection } from '../lib/redis'
-import { db } from '../db'
+import { redisConnection } from '../lib/redis.ts'
+import { db } from '../db/index.ts'
 
 export const notificationWorker = new Worker(
   'event-notifications',

@@ -1,15 +1,22 @@
-﻿{
+{
   "name": "EventBooking",
+  "type": "module",
   "scripts": {
     "dev": "bun run --hot src/index.ts",
     "worker:booking": "bun run src/workers/bookingWorker.ts",
     "worker:notification": "bun run src/workers/notificationWorker.ts"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.5.0",
+    "@prisma/client": "^7.5.0",
     "bullmq": "^5.71.0",
-    "hono": "^4.12.8"
+    "dotenv": "^17.3.1",
+    "hono": "^4.12.8",
+    "pg": "^8.20.0"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/pg": "^8.18.0",
+    "prisma": "^7.5.0"
   }
 }

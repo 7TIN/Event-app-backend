@@ -1,0 +1,58 @@
+﻿// Prisma schema for Event Booking System
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  organizer
+  customer
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organizedEvents Event[]   @relation("OrganizerEvents")
+  bookings        Booking[] @relation("CustomerBookings")
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  name        String
+  date        DateTime
+  location    String
+  capacity    Int
+  bookedSeats Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organizerId String
+  organizer   User      @relation("OrganizerEvents", fields: [organizerId], references: [id])
+  bookings    Booking[]
+
+  @@index([organizerId])
+}
+
+model Booking {
+  id         String   @id @default(uuid())
+  eventId    String
+  customerId String
+  seats      Int
+  createdAt  DateTime @default(now())
+
+  event    Event @relation(fields: [eventId], references: [id])
+  customer User  @relation("CustomerBookings", fields: [customerId], references: [id])
+
+  @@index([eventId])
+  @@index([customerId])
+}

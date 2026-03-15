@@ -1,7 +1,8 @@
 ﻿import { Hono } from 'hono'
-import { authMiddleware, roleGuard } from '../middleware/auth'
-import { db } from '../db'
-import { bookingQueue } from '../queues/bookingQueue'
+import { authMiddleware, roleGuard } from '../middleware/auth.ts'
+// import { db } from '../db'
+import { bookingQueue } from '../queues/bookingQueue.ts'
+import { db } from '../db/index.ts'
 
 export const bookingRoutes = new Hono()
 

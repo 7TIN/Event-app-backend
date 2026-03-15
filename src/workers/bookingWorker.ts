@@ -1,5 +1,5 @@
 ﻿import { Worker } from 'bullmq'
-import { redisConnection } from '../lib/redis'
+import { redisConnection } from '../lib/redis.ts'
 
 export const bookingWorker = new Worker(
   'booking-confirmation',
